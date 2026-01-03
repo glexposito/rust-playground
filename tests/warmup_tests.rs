@@ -1,6 +1,4 @@
-use algorithms::warmup::counting_valleys;
-use algorithms::warmup::jumping_on_clouds;
-use algorithms::warmup::sock_merchant;
+use algorithms::warmup::{counting_valleys, jumping_on_clouds, sock_merchant};
 
 #[test]
 fn sock_merchant_counts_pairs() {

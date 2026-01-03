@@ -18,3 +18,25 @@ pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
 
     groups.into_values().collect()
 }
+
+// https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/
+pub fn find_lonely(nums: Vec<i32>) -> Vec<i32> {
+    let mut frequency: HashMap<i32, usize> = HashMap::new();
+
+    for num in nums.iter() {
+        *frequency.entry(*num).or_insert(0) += 1;
+    }
+
+    let mut lonely_nums: Vec<i32> = vec![];
+
+    for num in nums.iter() {
+        if frequency[num] == 1
+            && !frequency.contains_key(&(num + 1))
+            && !frequency.contains_key(&(num - 1))
+        {
+            lonely_nums.push(*num);
+        }
+    }
+
+    lonely_nums
+}

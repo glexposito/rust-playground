@@ -1,4 +1,4 @@
-use algorithms::medium::group_anagrams;
+use algorithms::medium::{find_lonely, group_anagrams};
 
 #[test]
 fn group_anagrams_returns_grouped_anagrams() {
@@ -27,4 +27,10 @@ fn group_anagrams_returns_grouped_anagrams() {
     expected.sort();
 
     assert_eq!(result, expected);
+}
+
+#[test]
+fn find_lonely_returns_lonely_numbers() {
+    let nums = vec![10, 6, 5, 8];
+    assert_eq!(find_lonely(nums), vec![10, 8]);
 }
