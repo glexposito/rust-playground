@@ -1,0 +1,30 @@
+use algorithms::medium::group_anagrams;
+
+#[test]
+fn group_anagrams_returns_grouped_anagrams() {
+    let words: Vec<String> = vec!["eat", "tea", "tan", "ate", "nat", "bat"]
+        .into_iter()
+        .map(String::from)
+        .collect();
+
+    let mut result = group_anagrams(words);
+
+    for group in &mut result {
+        group.sort();
+    }
+
+    result.sort();
+
+    let mut expected = vec![
+        vec!["bat".to_string()],
+        vec!["nat".to_string(), "tan".to_string()],
+        vec!["ate".to_string(), "eat".to_string(), "tea".to_string()],
+    ];
+
+    for group in &mut expected {
+        group.sort();
+    }
+    expected.sort();
+
+    assert_eq!(result, expected);
+}
