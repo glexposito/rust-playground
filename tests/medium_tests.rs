@@ -1,4 +1,4 @@
-use algorithms::medium::{find_lonely, group_anagrams};
+use algorithms::medium::{find_lonely, group_anagrams, max_area};
 
 #[test]
 fn group_anagrams_returns_grouped_anagrams() {
@@ -33,4 +33,10 @@ fn group_anagrams_returns_grouped_anagrams() {
 fn find_lonely_returns_lonely_numbers() {
     let nums = vec![10, 6, 5, 8];
     assert_eq!(find_lonely(nums), vec![10, 8]);
+}
+
+#[test]
+fn max_area_returns_container_with_most_water() {
+    let height = vec![1, 8, 6, 2, 5, 4, 8, 3, 7];
+    assert_eq!(max_area(height), 49);
 }

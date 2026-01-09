@@ -1,3 +1,4 @@
+use std::cmp::{max, min};
 use std::collections::HashMap;
 
 // https://leetcode.com/problems/group-anagrams/
@@ -39,4 +40,26 @@ pub fn find_lonely(nums: Vec<i32>) -> Vec<i32> {
     }
 
     lonely_nums
+}
+
+// https://leetcode.com/problems/container-with-most-water/
+pub fn max_area(height: Vec<i32>) -> i32 {
+    let mut left: usize = 0;
+    let mut right = height.len() - 1;
+
+    let mut max_area = 0;
+
+    while left < right {
+        let area = (right - left) as i32 * min(height[left], height[right]);
+
+        if height[left] > height[right] {
+            right -= 1;
+        } else {
+            left += 1;
+        }
+
+        max_area = max(max_area, area);
+    }
+
+    max_area
 }
