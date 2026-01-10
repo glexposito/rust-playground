@@ -17,23 +17,29 @@ impl FileSystem {
         let mut node = &mut self.root;
 
         for subpath in subpaths.iter().take(subpaths.len() - 1) {
-            if let Some(next) = node.get(subpath) {
+            if let Some(next) = node.get_mut(subpath) {
                 node = next;
             } else {
                 return false;
             }
         }
 
-        node.add(subpaths.last().unwrap(), value);
+        let new_path = subpaths.last().unwrap();
+
+        if node.contains(new_path) {
+            return false;
+        }
+
+        node.add(new_path, value);
         true
     }
 
-    pub fn get(&mut self, path: &str) -> i32 {
+    pub fn get(&self, path: &str) -> i32 {
         let subpaths = FileSystem::get_subpaths(path);
 
-        let mut node = &mut self.root;
+        let mut node = &self.root;
 
-        for subpath in subpaths.iter() {
+        for subpath in subpaths {
             if let Some(next) = node.get(subpath) {
                 node = next;
             } else {
@@ -62,11 +68,19 @@ impl Node {
         }
     }
 
-    pub fn get(&mut self, path: &str) -> Option<&mut Node> {
-        self.nodes.get_mut(path)
+    pub fn get(&self, segment: &str) -> Option<&Node> {
+        self.nodes.get(segment)
     }
 
-    pub fn add(&mut self, path: &str, value: i32) {
-        self.nodes.insert(path.to_string(), Node::new(value));
+    pub fn get_mut(&mut self, segment: &str) -> Option<&mut Node> {
+        self.nodes.get_mut(segment)
+    }
+
+    pub fn contains(&self, segment: &str) -> bool {
+        self.nodes.contains_key(segment)
+    }
+
+    pub fn add(&mut self, segment: &str, value: i32) {
+        self.nodes.insert(segment.to_string(), Node::new(value));
     }
 }
